@@ -1,0 +1,28 @@
+# Single source of truth for an experiment run. Keeps choices out of code
+# so your paper's methods section maps 1:1 to a config file.
+
+data:
+  seasons: [2022, 2023, 2024]      # 2022 = current ground-effect car era; don't mix regs
+  cache_dir: "cache"               # FastF1 on-disk cache
+  session: "R"                     # R = race
+
+# Confounder handling — each flag is a defensible methods-section decision
+clean:
+  drop_in_out_laps: true           # pit in/out laps distort stint pace
+  drop_sc_vsc_laps: true           # safety car / virtual SC neutralize pace
+  drop_lap1: true                  # standing start is not representative
+  fuel_correct: true               # remove ~fuel-burn trend from lap time
+  fuel_effect_s_per_lap: 0.055     # tune per-track; literature ~0.03-0.06s/lap
+  track_evolution: true            # session grip improves over time
+
+split:
+  by: "race"                       # NEVER split by lap — leaks within-stint correlation
+  test_frac: 0.2
+  seed: 42
+
+model:
+  kind: "lightgbm"                 # baseline; switch to "gru" for the sequence model
+
+uncertainty:
+  method: "conformal"             # conformal | quantile | ensemble
+  alpha: 0.1                       # 90% target coverage

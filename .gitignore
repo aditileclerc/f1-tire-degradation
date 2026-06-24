@@ -1,0 +1,26 @@
+# Data — large and regenerable via build_dataset.py
+data/
+cache/
+
+# Models / artifacts
+*.pt
+*.pkl
+*.joblib
+reports/figures/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+f1env/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Env / secrets
+.env
+
+# OS / editor
+.DS_Store
+.vscode/settings.json

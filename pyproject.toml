@@ -1,0 +1,35 @@
+[project]
+name = "f1deg"
+version = "0.1.0"
+description = "Calibrated tire-degradation forecasting for F1 pit-stop strategy"
+requires-python = ">=3.11"
+dependencies = [
+    "fastf1>=3.4",          # F1 timing + telemetry; ships its own on-disk cache
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.3",        # gradient-boosting baseline
+    "torch>=2.3",           # sequence model (LSTM/GRU/TFT)
+    "mapie>=0.9",           # conformal prediction intervals
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.5",            # lint + format, one tool
+    "ipykernel>=6.29",      # notebooks in VS Code
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
